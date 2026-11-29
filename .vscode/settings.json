@@ -1,0 +1,15 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "disabled",
+  "java.jdt.ls.java.home": "C:\\Users\\Pro\\tools\\jdk-21.0.13.1+2",
+  "maven.executable.path": "C:\\Users\\Pro\\tools\\apache-maven-3.9.9\\bin\\mvn.cmd",
+  "java.import.maven.enabled": true,
+  "files.exclude": {
+    "**/target": true,
+    "**/node_modules": true,
+    "**/.angular": true
+  },
+  "terminal.integrated.env.windows": {
+    "JAVA_HOME": "C:\\Users\\Pro\\tools\\jdk-21.0.13.1+2"
+  }
+}

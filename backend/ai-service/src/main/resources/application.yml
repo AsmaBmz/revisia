@@ -1,0 +1,15 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ai-service
+  config:
+    import: "configserver:http://localhost:8888"
+  mvc:
+    async:
+      request-timeout: 180000
+
+revisia:
+  gemini:
+    api-key: ${GEMINI_API_KEY:}

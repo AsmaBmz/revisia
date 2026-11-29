@@ -1,0 +1,3 @@
+revisia:
+  cors:
+    allowed-origin: http://localhost:4200

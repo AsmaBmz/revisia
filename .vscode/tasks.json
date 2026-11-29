@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Backend : compiler et démarrer",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ${workspaceFolder}/start-backend.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend : démarrer (sans recompiler)",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ${workspaceFolder}/start-backend.ps1 -NoBuild",
+      "problemMatcher": []
+    },
+    {
+      "label": "Backend : arrêter",
+      "type": "shell",
+      "command": "powershell -ExecutionPolicy Bypass -File ${workspaceFolder}/stop-backend.ps1",
+      "problemMatcher": []
+    },
+    {
+      "label": "Frontend : ng serve",
+      "type": "shell",
+      "command": "npm start",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
+      "problemMatcher": []
+    },
+    {
+      "label": "Tout démarrer",
+      "dependsOrder": "sequence",
+      "dependsOn": ["Backend : démarrer (sans recompiler)", "Frontend : ng serve"],
+      "problemMatcher": []
+    }
+  ]
+}

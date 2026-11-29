@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+// Contrat gRPC entre quiz-service (client) et ai-service (serveur).
+// gRPC est utilisé ici car c'est un appel interne service-à-service :
+// contrat typé, binaire (Protobuf), rapide, et indépendant du frontend.
+package revisia.ai;
+
+option java_multiple_files = true;
+option java_package = "com.revisia.grpc.ai";
+option java_outer_classname = "QuizGeneratorProto";
+
+service QuizGenerator {
+  // Génère un brouillon de quiz à partir du texte d'un cours.
+  rpc GenerateQuiz (GenerateQuizRequest) returns (GenerateQuizResponse);
+}
+
+message GenerateQuizRequest {
+  string course_title = 1;
+  string course_text = 2;
+  string difficulty = 3;      // FACILE | MOYEN | DIFFICILE
+  int32 question_count = 4;   // 5 à 20
+}
+
+message GeneratedQuestion {
+  string text = 1;
+  repeated string options = 2; // 4 propositions
+  int32 correct_index = 3;     // index de la bonne réponse (0..3)
+  string explanation = 4;
+}
+
+message GenerateQuizResponse {
+  repeated GeneratedQuestion questions = 1;
+  string model = 2;            // modèle utilisé (ex : gemini-2.5-flash ou "demo")
+}

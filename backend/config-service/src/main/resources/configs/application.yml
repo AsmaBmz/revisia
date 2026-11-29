@@ -1,0 +1,20 @@
+# Configuration partagée par TOUS les microservices
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+  instance:
+    hostname: localhost
+    prefer-ip-address: false
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+revisia:
+  jwt:
+    # Clé HMAC-SHA256 (au moins 32 caractères) partagée entre auth-service et gateway-service
+    secret: "RevisIA-cle-secrete-pour-signer-les-jetons-JWT-2026!"
+    expiration-hours: 24

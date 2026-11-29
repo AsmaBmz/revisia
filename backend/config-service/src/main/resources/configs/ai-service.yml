@@ -1,0 +1,8 @@
+revisia:
+  grpc:
+    port: 9095
+  gemini:
+    # La clé est lue depuis la variable d'environnement GEMINI_API_KEY (fichier backend/.env).
+    # Sans clé, l'ai-service fonctionne en "mode démo" (génération et explication simulées).
+    model: gemini-2.5-flash
+    base-url: https://generativelanguage.googleapis.com/v1beta

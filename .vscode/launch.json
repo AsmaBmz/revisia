@@ -1,0 +1,19 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    { "type": "java", "name": "1. config-service", "request": "launch", "mainClass": "com.revisia.config.ConfigServiceApplication", "projectName": "config-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "2. discovery-service", "request": "launch", "mainClass": "com.revisia.discovery.DiscoveryServiceApplication", "projectName": "discovery-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "auth-service", "request": "launch", "mainClass": "com.revisia.auth.AuthServiceApplication", "projectName": "auth-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "course-service", "request": "launch", "mainClass": "com.revisia.course.CourseServiceApplication", "projectName": "course-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "quiz-service", "request": "launch", "mainClass": "com.revisia.quiz.QuizServiceApplication", "projectName": "quiz-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "attempt-service", "request": "launch", "mainClass": "com.revisia.attempt.AttemptServiceApplication", "projectName": "attempt-service", "cwd": "${workspaceFolder}/backend" },
+    { "type": "java", "name": "ai-service", "request": "launch", "mainClass": "com.revisia.ai.AiServiceApplication", "projectName": "ai-service", "cwd": "${workspaceFolder}/backend", "envFile": "${workspaceFolder}/backend/.env" },
+    { "type": "java", "name": "gateway-service", "request": "launch", "mainClass": "com.revisia.gateway.GatewayServiceApplication", "projectName": "gateway-service", "cwd": "${workspaceFolder}/backend" }
+  ],
+  "compounds": [
+    {
+      "name": "Services métier + gateway (après config et discovery)",
+      "configurations": ["auth-service", "course-service", "quiz-service", "attempt-service", "ai-service", "gateway-service"]
+    }
+  ]
+}

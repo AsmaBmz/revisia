@@ -1,0 +1,48 @@
+# API GraphQL du tableau de bord enseignant (POST /api/stats/graphql).
+# GraphQL est pertinent ici : le tableau de bord choisit exactement les statistiques
+# dont il a besoin (moyenne, répartition, questions ratées...) en UNE seule requête.
+
+type Query {
+    "Statistiques d'un quiz"
+    quizStats(quizId: ID!): QuizStats!
+    "Statistiques de plusieurs quiz (vue d'ensemble de l'enseignant)"
+    quizzesStats(quizIds: [ID!]!): [QuizStats!]!
+}
+
+type QuizStats {
+    quizId: ID!
+    quizTitle: String
+    attemptsCount: Int!
+    studentsCount: Int!
+    averageScore: Float!
+    bestScore: Float!
+    worstScore: Float!
+    "Pourcentage de tentatives avec une note >= 10/20"
+    successRate: Float!
+    distribution: [ScoreBucket!]!
+    mostMissed(limit: Int = 5): [MissedQuestion!]!
+    recentAttempts(limit: Int = 10): [AttemptInfo!]!
+}
+
+type ScoreBucket {
+    label: String!
+    count: Int!
+}
+
+type MissedQuestion {
+    questionId: ID!
+    position: Int!
+    questionText: String!
+    answers: Int!
+    misses: Int!
+    missRate: Float!
+}
+
+type AttemptInfo {
+    id: ID!
+    studentName: String!
+    score: Float!
+    correctCount: Int!
+    total: Int!
+    submittedAt: String!
+}
